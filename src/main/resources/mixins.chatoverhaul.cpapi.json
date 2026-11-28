@@ -4,9 +4,9 @@
   "package": "com.jonathan.chatoverhaul.mixin.cpapi",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "PortalPlacerMixin"
+    "PortalPlacerMixin", "PortalTravelMixin"
   ],
-  "client": [],
+  "client": ["PortalBlockColorMixin", "EmbeddiumWorldSliceAccessor"],
   "server": [],
   "injectors": {
     "defaultRequire": 1

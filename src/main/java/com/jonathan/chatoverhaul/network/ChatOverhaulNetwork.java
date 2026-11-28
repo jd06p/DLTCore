@@ -25,7 +25,7 @@ import java.util.Optional;
 public final class ChatOverhaulNetwork {
 
     /** Bumped when the wire layout or required packet set changes. */
-    public static final String PROTOCOL_VERSION = "3";
+    public static final String PROTOCOL_VERSION = "5";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ChatOverhaul.MODID, "main"),
@@ -37,6 +37,10 @@ public final class ChatOverhaulNetwork {
     private ChatOverhaulNetwork() {}
 
     public static void register() {
+        CHANNEL.registerMessage(5, BoxesChasePacket.class, BoxesChasePacket::encode,
+                BoxesChasePacket::new, BoxesChasePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(4, PortalTravelPacket.class, PortalTravelPacket::encode,
+                PortalTravelPacket::new, PortalTravelPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, CriticalBarSyncPacket.class, CriticalBarSyncPacket::encode,
                 CriticalBarSyncPacket::new, CriticalBarSyncPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(2, CircuitChasePacket.class, CircuitChasePacket::encode,
