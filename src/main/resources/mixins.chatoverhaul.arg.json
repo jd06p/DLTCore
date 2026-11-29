@@ -8,7 +8,7 @@
     "DismantlerSilverBlockCompat",
     "FallOverwriteMixin",
     "DashSoundMixin",
-    "LongJumpSoundMixin", "MoonfallPortalTravelMixin"
+    "LongJumpSoundMixin", "MoonfallPortalTravelMixin", "SkyfireFeatureMixin"
   ],
   "client": [],
   "server": [],

@@ -5,6 +5,7 @@ import com.jonathan.chatoverhaul.config.ChatOverhaulServerConfig;
 import com.jonathan.chatoverhaul.config.ConfigMigration;
 import com.jonathan.chatoverhaul.network.ChatOverhaulNetwork;
 import com.jonathan.chatoverhaul.registry.DLTCoreSounds;
+import com.jonathan.chatoverhaul.worldgen.HubSkyfireFeature;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -148,6 +149,7 @@ public class ChatOverhaul {
         ConfigMigration.run();
         ChatOverhaulNetwork.register();
         DLTCoreSounds.register(FMLJavaModLoadingContext.get().getModEventBus());
+        HubSkyfireFeature.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ChatOverhaulConfig.SPEC,
                 ConfigMigration.CLIENT_FILE);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ChatOverhaulServerConfig.SPEC,
