@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "EntrySoundCleanupMixin",
-    "DeferredEntrySoundCleanupMixin"
+    "DeferredEntrySoundCleanupMixin",
+    "LoaderBroadcastMixin",
+    "LoaderInteractionMixin"
   ],
   "client": [
     "DarkCrossItemTooltipMixin",
