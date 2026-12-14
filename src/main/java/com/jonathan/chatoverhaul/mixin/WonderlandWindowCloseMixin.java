@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Minecraft.class)
 public abstract class WonderlandWindowCloseMixin {
     @Inject(method = "runTick", at = @At("HEAD"))
-    private void dltcore$interceptWonderlandWindowClose(boolean renderLevel, CallbackInfo ci) {
-        WonderlandExitGuard.interceptWindowClose();
+    private void dltcore$warnOnClose(boolean renderLevel, CallbackInfo ci) {
+        WonderlandExitGuard.warnOnClose();
     }
 }

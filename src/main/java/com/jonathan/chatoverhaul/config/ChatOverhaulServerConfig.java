@@ -18,12 +18,15 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class ChatOverhaulServerConfig {
 
     public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.IntValue RITUAL_RADIUS;
     public static final ForgeConfigSpec.DoubleValue ELYTRA_RESTRICTION_RADIUS;
 
     public static final ForgeConfigSpec.BooleanValue CRITICAL_BAR_ENABLED;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        RITUAL_RADIUS = builder.comment("Void ritual audio and final disconnect radius in blocks.")
+                .defineInRange("ritualRadius", 32, 1, 128);
 
         builder.push("elytra_restriction");
         ELYTRA_RESTRICTION_RADIUS = builder

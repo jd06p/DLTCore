@@ -1,0 +1,22 @@
+{
+  "textures": {
+    "top": "minecraft:block/grass_block_top",
+    "side": "the_wonderland:block/wonderflesh_grass_block_side",
+    "bottom": "the_wonderland:block/wonderflesh_block",
+    "particle": "#top"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "up": { "texture": "#top", "cullface": "up", "tintindex": 0 },
+        "down": { "texture": "#bottom", "cullface": "down" },
+        "north": { "texture": "#side", "cullface": "north" },
+        "south": { "texture": "#side", "cullface": "south" },
+        "east": { "texture": "#side", "cullface": "east" },
+        "west": { "texture": "#side", "cullface": "west" }
+      }
+    }
+  ]
+}

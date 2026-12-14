@@ -25,11 +25,17 @@ public abstract class BattleMusicValidityMixin {
     @Unique private static final ResourceLocation dltcore$wonderlandChaser = new ResourceLocation("the_wonderland", "the_entity_chasing");
     @Unique private static final ResourceLocation dltcore$evilUser = new ResourceLocation("the_arg_container", "evil_user_0");
     @Unique private static final double dltcore$extendedMusicRange = 64.0;
+    @Unique private static final ResourceLocation dltcore$giant = new ResourceLocation("the_arg_container", "giant");
+    @Unique private static final double dltcore$giantStartRange = 64.0;
+    @Unique private static final double dltcore$giantExitBuffer = 8.0;
 
     @Redirect(method = "validEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;m_26883_(D)Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;"))
     private static TargetingConditions dltcore$musicRange(TargetingConditions conditions, double range, Mob mob, boolean starting) {
         ResourceLocation entityId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (dltcore$golem.equals(entityId)
+        if (dltcore$giant.equals(entityId)) {
+            // Keep the current track through small movements across the start boundary.
+            range = dltcore$giantStartRange + (starting ? 0.0 : dltcore$giantExitBuffer);
+        } else if (dltcore$golem.equals(entityId)
                 || dltcore$wonderlandChaser.equals(entityId)
                 || dltcore$evilUser.equals(entityId)) {
             range = Math.max(range, dltcore$extendedMusicRange);

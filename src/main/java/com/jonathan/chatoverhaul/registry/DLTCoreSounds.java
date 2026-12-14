@@ -16,6 +16,9 @@ public final class DLTCoreSounds {
     public static final RegistryObject<SoundEvent> THE_VOID_MUSIC = SOUND_EVENTS.register(
             "music.thevoid",
             () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ChatOverhaul.MODID, "music.thevoid")));
+    public static final RegistryObject<SoundEvent> WONDERLAND_MUSIC = registerMusic("music.wonderland");
+    public static final RegistryObject<SoundEvent> FALSE_WONDERLAND_MUSIC = registerMusic("music.falsewonderland");
+    public static final RegistryObject<SoundEvent> ACCOUNTABILITY_MUSIC = registerMusic("music.accountability");
 
     public static final RegistryObject<SoundEvent> CRITICAL_ACTIVATE = SOUND_EVENTS.register(
             "critical.activate",
@@ -26,6 +29,11 @@ public final class DLTCoreSounds {
             () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ChatOverhaul.MODID, "critical.deactivate")));
 
     private DLTCoreSounds() {}
+
+    private static RegistryObject<SoundEvent> registerMusic(String path) {
+        return SOUND_EVENTS.register(path,
+                () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ChatOverhaul.MODID, path)));
+    }
 
     public static void register(IEventBus modEventBus) {
         SOUND_EVENTS.register(modEventBus);

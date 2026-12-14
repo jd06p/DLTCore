@@ -1,8 +1,6 @@
 package com.jonathan.chatoverhaul.mixin.customskyboxes;
 
-import com.jonathan.chatoverhaul.client.ChatOverhaulConfig;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.Level;
+import com.jonathan.chatoverhaul.client.WonderlandSkyboxes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.Coerce;
@@ -19,16 +17,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "org.cotii.customskyboxes.client.sky.SkyboxManager", remap = false)
 public abstract class SkyboxManagerDimensionMixin {
 
-    private static boolean dltcore$shouldSuppressOverrides() {
-        if (!ChatOverhaulConfig.CUSTOM_SKYBOXES_OVERWORLD_ONLY.get()) return false;
-        Minecraft minecraft = Minecraft.getInstance();
-        return minecraft.level != null && !Level.OVERWORLD.equals(minecraft.level.dimension());
-    }
-
     @Inject(method = "resolveLayer", at = @At("HEAD"), cancellable = true, remap = false)
-    private void dltcore$hideActiveOverrides(@Coerce Object type, int layer,
+    private void dltcore$resolveDimensionLayer(@Coerce Object type, int layer,
                                              CallbackInfoReturnable<Object> cir) {
-        if (dltcore$shouldSuppressOverrides()) cir.setReturnValue(null);
+        if (WonderlandSkyboxes.outsideOverworld()) {
+            cir.setReturnValue(layer == 1 ? WonderlandSkyboxes.dimensionEntry(type) : null);
+        }
     }
 
     @Inject(
@@ -37,7 +31,7 @@ public abstract class SkyboxManagerDimensionMixin {
     )
     private void dltcore$hideFadingOverride(@Coerce Object type,
                                             CallbackInfoReturnable<Object> cir) {
-        if (dltcore$shouldSuppressOverrides()) cir.setReturnValue(null);
+        if (WonderlandSkyboxes.outsideOverworld()) cir.setReturnValue(null);
     }
 
     @Inject(
@@ -46,6 +40,6 @@ public abstract class SkyboxManagerDimensionMixin {
     )
     private void dltcore$hideFadingLayer(@Coerce Object type, int layer,
                                          CallbackInfoReturnable<Object> cir) {
-        if (dltcore$shouldSuppressOverrides()) cir.setReturnValue(null);
+        if (WonderlandSkyboxes.outsideOverworld()) cir.setReturnValue(null);
     }
 }

@@ -10,16 +10,35 @@
     "PlayerListCheatsNoticeMixin",
     "BedBlockHubSleepMixin",
     "ServerPlayerHubSleepMixin",
+    "ServerPlayerSyncDeathMixin",
     "ServerPlayerWonderlandEntryAudioMixin",
     "PlayerListJoinLeaveMixin",
-    "ServerGamePacketListenerLeaveMixin"
+    "ServerGamePacketListenerLeaveMixin",
+    "AlphaHydrangeaMixin",
+    "AlphaTreeStructureMixin",
+    "ChunkLevelAccessor",
+    "AlphaDirtMixin",
+    "AlphaSurfaceMixin",
+    "RandomSelectorOakCompatibilityMixin",
+    "lunar.LunarPhaseDataMixin",
+    "lunar.LunarCommandsMixin"
   ],
   "client": [
+    "AlphaBiomeMusicMixin",
     "MusicManagerWonderlandPolicyMixin",
     "WonderlandPauseScreenMixin",
     "WonderlandWindowCloseMixin",
     "BoxesFontMixin",
-    "WonderlandChatScreenMixin"
+    "BoxesWorldCreationMixin",
+    "WonderlandChatScreenMixin",
+    "RenderChunkRegionLevelAccessor",
+    "WonderlandBiomeColorsMixin",
+    "WonderlandBlockColorsMixin",
+    "WonderlandGrassModelMixin",
+    "vegetation.EmberbiumWorldSliceTintMixin",
+    "vegetation.EmberbiumFixedLeafTintMixin",
+    "vegetation.EmberbiumGrassModelMixin",
+    "lunar.LunarMoonTintMixin"
   ],
   "server": [],
   "injectors": {

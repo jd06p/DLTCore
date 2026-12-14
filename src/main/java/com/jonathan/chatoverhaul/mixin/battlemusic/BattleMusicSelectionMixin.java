@@ -13,8 +13,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.nekotune.battlemusic.BattleMusic$ForgeEvents", remap = false)
 public abstract class BattleMusicSelectionMixin {
-    @Inject(method = "onLevelTick", at = @At("HEAD"))
+    @Inject(method = "onLevelTick", at = @At("HEAD"), cancellable = true)
     private static void dltcore$clearInvalidCurrent(TickEvent.LevelTickEvent event, CallbackInfo ci) {
+        if (event.side == LogicalSide.CLIENT && com.jonathan.chatoverhaul.client.RitualAudio.active()) {
+            ci.cancel();
+            return;
+        }
         if (event.phase == TickEvent.Phase.END && event.side == LogicalSide.CLIENT)
             BattleMusicLifecycle.beforeSelection();
     }

@@ -19,15 +19,17 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class ChatOverhaulConfig {
 
     public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.IntValue ENCOUNTER_RADIUS;
     static final CriticalBarHudConfig CRITICAL_BAR;
     public static final ForgeConfigSpec.ConfigValue<String> OVERWORLD_OVERLAY_TEXT;
-    public static final ForgeConfigSpec.BooleanValue CUSTOM_SKYBOXES_OVERWORLD_ONLY;
     public static final ForgeConfigSpec.BooleanValue CUSTOM_SKYBOXES_AUTO_ROTATION;
     public static final ForgeConfigSpec.IntValue CUSTOM_SKYBOXES_DAY_ROTATION_TICKS;
     public static final ForgeConfigSpec.IntValue CUSTOM_SKYBOXES_NIGHT_ROTATION_TICKS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ENCOUNTER_RADIUS = builder.comment("Chat and pause-menu encounter radius in blocks for tracked entities.")
+                .defineInRange("encounterRestrictionRadius", 32, 1, 128);
 
         builder.push("overlay");
         OVERWORLD_OVERLAY_TEXT = builder
@@ -40,12 +42,6 @@ public final class ChatOverhaulConfig {
         builder.pop();
 
         builder.push("compatibility").push("customskyboxes");
-        CUSTOM_SKYBOXES_OVERWORLD_ONLY = builder
-                .comment(
-                        "When Custom Skyboxes is installed, only apply its skybox overrides in",
-                        "minecraft:overworld. Set false to retain Custom Skyboxes' normal all-dimensions behavior."
-                )
-                .define("overworldOnly", true);
         CUSTOM_SKYBOXES_AUTO_ROTATION = builder
                 .comment("Automatically restore the configured day and night rotation effects after joining a world.")
                 .define("autoRotation", true);

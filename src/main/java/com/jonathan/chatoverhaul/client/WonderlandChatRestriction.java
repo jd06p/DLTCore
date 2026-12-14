@@ -19,7 +19,8 @@ public final class WonderlandChatRestriction {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null) return false;
         ResourceLocation dimension = minecraft.player.level().dimension().location();
-        return WONDERLAND_NAMESPACE.equals(dimension.getNamespace()) && !ACCEPTANCE.equals(dimension);
+        return WonderlandExitGuard.inEncounter()
+                || (WONDERLAND_NAMESPACE.equals(dimension.getNamespace()) && !ACCEPTANCE.equals(dimension));
     }
 
     public static void showBlockedFeedback() {

@@ -41,7 +41,7 @@ public final class HubSkyfireParticles {
             ANCHORS.clear();
             activeLevel = level;
         }
-        if (level == null || mc.player == null || mc.isPaused() || !HubSkyfireFeature.isHub(level)) {
+        if (level == null || mc.player == null || mc.isPaused() || !HubSkyfireFeature.allowsSkyfire(level)) {
             return;
         }
         Block flame = ForgeRegistries.BLOCKS.getValue(HubSkyfireFeature.FLAME);

@@ -29,12 +29,19 @@ public final class BoxesOverlay {
         }
     }
 
+    public interface WorldCreation {
+        int dltcore$hardcoreCorruptionTicks();
+    }
+
     /** Zero keeps font rendering on its normal path. */
     public static int textChaseTicks() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null && mc.screen instanceof WorldCreation creation) {
+            return creation.dltcore$hardcoreCorruptionTicks();
+        }
         if (chasedPlayer == null) {
             return 0;
         }
-        Minecraft mc = Minecraft.getInstance();
         return mc.player == chasedPlayer && chasedPlayer.isAlive() ? chaseTicks : 0;
     }
 

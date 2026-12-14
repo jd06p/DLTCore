@@ -15,6 +15,63 @@ group = 'com.jonathan.chatoverhaul'
 // "chatoverhaul" internally.
 archivesBaseName = 'DLTCore'
 
+// Index the installed Wonderland build by call sites, including indirect callers.
+def wonderlandDialogueJar = layout.projectDirectory.file('libs/the_wonderland-3.0.3-1.20.1-forge.jar')
+def dialogueIndexOutput = layout.buildDirectory.dir('generated/wonderlandDialogue')
+def indexWonderlandDialogue = tasks.register('indexWonderlandDialogue') {
+    inputs.file(wonderlandDialogueJar)
+    outputs.dir(dialogueIndexOutput)
+    doLast {
+        def calls = [:]
+        def dialogue = [] as Set
+        def unrelated = ['LoaderRightClickProcedure', 'LoaderDiamondRightClickProcedure',
+                         'LoaderRedstoneRightClickProcedure', 'TerminalRightClickProcedure',
+                         'WonderlandbebugprocedureProcedure', 'ErrorOverlayPhaseTickProcedure'] as Set
+        new java.util.zip.ZipFile(wonderlandDialogueJar.asFile).withCloseable { jar ->
+            jar.entries().each { entry ->
+                if (!entry.name.startsWith('net/mcreator/thewonderland/') || !entry.name.endsWith('.class')) return
+                def node = new org.objectweb.asm.tree.ClassNode()
+                jar.getInputStream(entry).withCloseable {
+                    new org.objectweb.asm.ClassReader(it.bytes).accept(node,
+                            org.objectweb.asm.ClassReader.SKIP_DEBUG | org.objectweb.asm.ClassReader.SKIP_FRAMES)
+                }
+                def owners = [] as Set
+                node.methods.each { method ->
+                    method.instructions.each { insn ->
+                        if (insn instanceof org.objectweb.asm.tree.MethodInsnNode) {
+                            if (insn.owner.startsWith('net/mcreator/thewonderland/') && insn.owner != node.name) {
+                                owners.add(insn.owner)
+                            }
+                            if (insn.owner == 'net/minecraft/server/players/PlayerList' &&
+                                    insn.name == 'm_240416_' && !unrelated.contains(node.name.tokenize('/').last())) {
+                                dialogue.add(node.name)
+                            }
+                        }
+                    }
+                }
+                calls[node.name] = owners
+            }
+        }
+        def targets = new LinkedHashSet(dialogue)
+        Set active
+        do {
+            active = calls.findAll { name, owners -> !targets.contains(name) && owners.any { targets.contains(it) } }.keySet()
+            targets.addAll(active)
+        } while (!active.isEmpty())
+        if (dialogue.isEmpty()) throw new GradleException('No Wonderland dialogue call sites found')
+        def out = dialogueIndexOutput.get().file('wonderland-dialogue-index.json').asFile
+        out.parentFile.mkdirs()
+        out.text = groovy.json.JsonOutput.toJson([
+                targets: targets.sort().collect { it.replace('/', '.') },
+                dialogue: dialogue.sort()
+        ])
+    }
+}
+tasks.named('processResources') {
+    dependsOn(indexWonderlandDialogue)
+    from(dialogueIndexOutput)
+}
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 // Without this, javac reads .java files using the HOST MACHINE's default
@@ -118,6 +175,7 @@ dependencies {
     // Compile-time target for the optional, client-only Infernal Mobs particle
     // mixin. Not included in DLTCore's runtime jar.
     compileOnly files('libs/infernalmobs-1.20.1.11.jar')
+    compileOnly files('libs/Sync-0.1.8.jar')
 
     // JNA (Java Native Access) provides the native Windows MessageBox used for
     // the fake "LWJGL Alert" on Entity303 death (client/FakeLwjglAlert).

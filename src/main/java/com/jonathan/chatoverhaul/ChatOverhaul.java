@@ -149,6 +149,7 @@ public class ChatOverhaul {
         ConfigMigration.run();
         ChatOverhaulNetwork.register();
         DLTCoreSounds.register(FMLJavaModLoadingContext.get().getModEventBus());
+        com.jonathan.chatoverhaul.ritual.VoidCreature.register(FMLJavaModLoadingContext.get().getModEventBus());
         HubSkyfireFeature.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ChatOverhaulConfig.SPEC,
                 ConfigMigration.CLIENT_FILE);

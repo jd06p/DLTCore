@@ -1,5 +1,7 @@
 package com.jonathan.chatoverhaul.mixin.rus;
 
+import com.jonathan.chatoverhaul.event.RusMoonCorruption.StartState;
+import net.mcreator.interpritation.network.ThebrokenscriptModVariables.MapVariables;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -16,6 +18,18 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(targets = "net.mcreator.interpritation.procedures.EventEngineProcedure", remap = false)
 public class MoonGlitchEventMixin {
+    // Event #51 has the only native write to the persisted Moon Corruption phase.
+    @Redirect(method = "execute(Lnet/minecraftforge/eventbus/api/Event;Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V",
+            at = @At(value = "FIELD", opcode = org.objectweb.asm.Opcodes.PUTFIELD,
+                    target = "Lnet/mcreator/interpritation/network/ThebrokenscriptModVariables$MapVariables;moonphase:D"))
+    private static void dltcore$allowNativeMoonProgression(MapVariables data, double next, Event event,
+                                                          LevelAccessor world, double x, double y, double z,
+                                                          Entity entity) {
+        if (!world.isClientSide() && data instanceof StartState state && state.dltcore$moonCorruptionStarted()) {
+            data.moonphase = next;
+        }
+    }
+
     @Unique
     private static boolean chatoverhaul$isMoon(SoundEvent sound) {
         return sound != null && sound.getLocation().toString().equals("thebrokenscript:moonglitch");

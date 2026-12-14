@@ -169,6 +169,9 @@ public final class VersionOverlay {
         if (VOIDEXP_DIMENSIONS.contains(dimensionId)) {
             return VOIDEXP_TEXT;
         }
+        if ("time_versa:alpha".equals(dimensionId)) {
+            return "Minecraft Alpha 1.0.16.05_13 Lilypad";
+        }
         if (HUB_DIMENSIONS.contains(dimensionId)) {
             return HUB_TEXT;
         }

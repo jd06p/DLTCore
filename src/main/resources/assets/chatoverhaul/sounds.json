@@ -7,6 +7,15 @@
       }
     ]
   },
+  "music.wonderland": {
+    "sounds": [{ "name": "chatoverhaul:music/wonderland", "stream": true }]
+  },
+  "music.falsewonderland": {
+    "sounds": [{ "name": "chatoverhaul:music/falsewonderland", "stream": true }]
+  },
+  "music.accountability": {
+    "sounds": [{ "name": "chatoverhaul:music/accountability", "stream": true }]
+  },
   "critical.activate": {
     "sounds": ["chatoverhaul:gameplay/activation"]
   },

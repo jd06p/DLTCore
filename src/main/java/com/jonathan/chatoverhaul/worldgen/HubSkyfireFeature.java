@@ -23,6 +23,11 @@ public final class HubSkyfireFeature extends Feature<NoneFeatureConfiguration> {
 
     static {
         FEATURES.register("hub_skyfire", HubSkyfireFeature::new);
+        FEATURES.register("alpha_tree", () -> new AlphaVegetation("tree"));
+        FEATURES.register("alpha_salt", () -> new AlphaVegetation("salt"));
+        FEATURES.register("alpha_firetree", () -> new AlphaVegetation("firetree_feature"));
+        FEATURES.register("alpha_flamelily", () -> new AlphaVegetation("flamelily_feature"));
+        FEATURES.register("alpha_hydrangea", () -> new AlphaVegetation("hydrangea"));
     }
 
     private HubSkyfireFeature() {
@@ -33,14 +38,14 @@ public final class HubSkyfireFeature extends Feature<NoneFeatureConfiguration> {
         FEATURES.register(bus);
     }
 
-    public static boolean isHub(Level level) {
-        return HUB.equals(level.dimension().location());
+    public static boolean allowsSkyfire(Level level) {
+        return HUB.equals(level.dimension().location()) || AlphaVegetation.isAlpha(level);
     }
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         var level = context.level();
-        if (!isHub(level.getLevel())) {
+        if (!allowsSkyfire(level.getLevel())) {
             return false;
         }
 

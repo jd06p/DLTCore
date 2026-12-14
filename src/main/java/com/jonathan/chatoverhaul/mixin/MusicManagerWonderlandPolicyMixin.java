@@ -30,8 +30,12 @@ public abstract class MusicManagerWonderlandPolicyMixin {
                         selected.getEvent().value().getLocation());
     }
 
-    @Inject(method = "tick", at = @At("HEAD"), require = 1)
+    @Inject(method = "tick", at = @At("HEAD"), require = 1, cancellable = true)
     private void chatoverhaul$updateDimensionMusic(CallbackInfo ci) {
+        if (com.jonathan.chatoverhaul.client.RitualAudio.active()) {
+            ci.cancel();
+            return;
+        }
         DimensionBackgroundMusic.update(minecraft.level, currentMusic, minecraft.getSoundManager());
     }
 
@@ -55,6 +59,6 @@ public abstract class MusicManagerWonderlandPolicyMixin {
     // delay or SimpleSoundInstance.forMusic call may occur for a blocked selection.
     @Inject(method = "startPlaying", at = @At("HEAD"), cancellable = true, require = 1, expect = 1, allow = 1)
     private void chatoverhaul$rejectDirectVanillaStart(Music selected, CallbackInfo ci) {
-        if (chatoverhaul$blocked(selected)) ci.cancel();
+        if (com.jonathan.chatoverhaul.client.RitualAudio.active() || chatoverhaul$blocked(selected)) ci.cancel();
     }
 }

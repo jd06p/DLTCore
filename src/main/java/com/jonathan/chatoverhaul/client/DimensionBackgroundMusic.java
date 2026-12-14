@@ -1,10 +1,10 @@
 package com.jonathan.chatoverhaul.client;
 
-import com.jonathan.chatoverhaul.registry.DLTCoreSounds;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 
@@ -33,18 +33,16 @@ public final class DimensionBackgroundMusic {
             previousLevel = clientLevel;
             previousDimension = dimension;
 
-            // A vanilla track from the previous dimension may still be active on this frame.
-            if (WonderlandVanillaMusicPolicy.shouldBlockVanillaBackgroundMusic(dimension)
-                    && isVanillaBackgroundTrack(managerTrack)) {
+            // Stop the old manager-owned background before starting the destination loop.
+            if (managerTrack != null && WonderlandVanillaMusicPolicy.shouldBlock(dimension, managerTrack.getLocation())) {
                 soundManager.stop(managerTrack);
             }
         }
 
-        if (WonderlandVanillaMusicPolicy.CUSTOM_MUSIC_DIMENSIONS.contains(dimension)) {
-            if (activeTrack == null || !soundManager.isActive(activeTrack)) {
-                activeTrack = new CustomMusicInstance();
-                soundManager.play(activeTrack);
-            }
+        var track = WonderlandVanillaMusicPolicy.track(dimension);
+        if (track != null && (activeTrack == null || !soundManager.isActive(activeTrack))) {
+            activeTrack = new CustomMusicInstance(track.sound().get());
+            soundManager.play(activeTrack);
         }
     }
 
@@ -55,15 +53,9 @@ public final class DimensionBackgroundMusic {
         }
     }
 
-    private static boolean isVanillaBackgroundTrack(SoundInstance sound) {
-        if (sound == null) return false;
-        ResourceLocation id = sound.getLocation();
-        return "minecraft".equals(id.getNamespace()) && id.getPath().startsWith("music.");
-    }
-
     private static final class CustomMusicInstance extends net.minecraft.client.resources.sounds.AbstractTickableSoundInstance {
-        private CustomMusicInstance() {
-            super(DLTCoreSounds.THE_VOID_MUSIC.get(), SoundSource.MUSIC,
+        private CustomMusicInstance(SoundEvent sound) {
+            super(sound, SoundSource.MUSIC,
                     net.minecraft.util.RandomSource.create());
             this.looping = true;
             this.delay = 0;
