@@ -16,6 +16,9 @@
   "music.accountability": {
     "sounds": [{ "name": "chatoverhaul:music/accountability", "stream": true }]
   },
+  "author.question": { "sounds": [{ "name": "chatoverhaul:author/author1", "preload": true }] },
+  "author.explanation": { "sounds": [{ "name": "chatoverhaul:author/author2", "preload": true }] },
+  "author.farewell": { "sounds": [{ "name": "chatoverhaul:author/author3", "preload": true }] },
   "critical.activate": {
     "sounds": ["chatoverhaul:gameplay/activation"]
   },

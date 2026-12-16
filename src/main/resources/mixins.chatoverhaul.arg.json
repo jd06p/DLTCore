@@ -4,6 +4,7 @@
   "package": "com.jonathan.chatoverhaul.mixin.arg",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "AuthorDialogueMixin",
     "JukeboxRitualGateMixin",
     "DismantlerSilverBlockCompat",
     "FallOverwriteMixin",
